@@ -21,6 +21,21 @@ h1,h2,h3,.btn{font-family:Montserrat,Arial,sans-serif}
 </style></head><body>
 
 <style>
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 18px 26px;text-align:center;background:radial-gradient(120% 80% at 50% 110%,#ff7a2a 0%,#a8326a 38%,#3a1848 66%,#140c1e 92%)}
+.hero .cv{height:min(40svh,70vw);aspect-ratio:642/911;border-radius:6px 12px 12px 6px;background-size:cover;background-position:center;box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 70px rgba(255,170,60,.35)}
+.hero h1{font:900 clamp(26px,7vw,44px)/1.05 Montserrat,Arial,sans-serif;margin:6px 0 0;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.hero p{margin:0;color:var(--soft);font-size:15.5px;max-width:420px}
+.hero .pr{font:900 40px/1 Montserrat,Arial,sans-serif;color:var(--sun);margin-top:4px}.hero .pr small{font-size:18px}
+.hero .btn{margin-top:4px}
+.hero .mais{margin-top:6px;background:none;border:0;color:#fff;font:700 14px Montserrat,Arial,sans-serif;opacity:.85;cursor:pointer;padding:8px}
+</style>
+<section class="hero" id="hero"><div class="cv" id="hcv"></div>
+<h1>40 Dias com Jesus</h1><p>Uma jornada diária de fé, oração e esperança: 40 histórias e um guia prático para o dia a dia.</p>
+<div class="pr"><small>R$</small> 27,90</div><div style="color:var(--soft);font-size:14px">à vista no Pix, boleto ou cartão · ou até 6x com acréscimo</div>
+<a class="btn" data-c="clique_topo" href="https://pay.hub.la/O3XpkdlqgNlW3NbqtNvT">QUERO MEU E-BOOK</a>
+<div class="pay"><span>🔒 Compra segura pela Hubla</span><span>7 dias de garantia</span><span>Acesso na hora</span></div>
+<button class="mais" type="button" id="mais">Ver o livro por dentro ↓</button></section>
+<style>
 .story{height:190vh;position:relative}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 50% 115%,var(--c1,#ff7a2a) 0%,#a8326a 35%,#3a1848 60%,#140c1e 85%)}
 .rays{position:absolute;left:50%;top:60%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(rgba(255,220,150,.12) 0 6deg,transparent 6deg 18deg);border-radius:50%;will-change:transform}
@@ -191,5 +206,9 @@ hit('visitas');
 document.querySelectorAll('[data-c]').forEach(a=>a.addEventListener('click',()=>{hit(a.dataset.c);hit('clique_total')}));
 document.getElementById('hint').addEventListener('click',()=>scrollBy({top:innerHeight*.75,behavior:'smooth'}));
 const box=document.getElementById('box'),fix=document.getElementById('fix');
-new IntersectionObserver(es=>{for(const x of es){fix.classList.toggle('off',x.isIntersecting);if(x.isIntersecting)hit('viu_preco')}},{threshold:.35}).observe(box);
+const vis={box:false,hero:true};const upd=()=>fix.classList.toggle('off',vis.box||vis.hero);upd();
+new IntersectionObserver(es=>{for(const x of es){vis.box=x.isIntersecting;upd();if(x.isIntersecting)hit('viu_preco')}},{threshold:.35}).observe(box);
+new IntersectionObserver(es=>{for(const x of es){vis.hero=x.isIntersecting;upd()}},{threshold:.5}).observe(document.getElementById('hero'));
+try{document.getElementById('hcv').style.backgroundImage=document.querySelector('#front .face').style.backgroundImage}catch(e){}
+document.getElementById('mais').addEventListener('click',()=>document.getElementById('story').scrollIntoView({behavior:'smooth'}));
 }</script></body></html>
